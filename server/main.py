@@ -66,7 +66,7 @@ def predict(payload: HousePredictionInput):
         prediction_value_2d = np.array(prediction_value).reshape(-1, 1)
         actual_price = float(scaler_y.inverse_transform(prediction_value_2d)[0][0])
 
-        label = f"Predicted price: {actual_price:.2f} million/m²"
+        label = f"{actual_price:.2f} triệu/m²"
 
         return HousePredictionResponse(
             prediction=actual_price,
