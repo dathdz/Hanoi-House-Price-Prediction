@@ -23,9 +23,11 @@ def evaluate_model(model, X_test, y_test):
 
     return r2
 
-def save_artifacts(model, scaler, model_path: str, scaler_path: str):
+def save_artifacts(model, scaler_X, scaler_y, model_path: str, scaler_X_path: str, scaler_y_path: str):
     pickle.dump(model, open(model_path, 'wb'))
-    pickle.dump(scaler, open(scaler_path, 'wb'))
+    pickle.dump(scaler_X, open(scaler_X_path, 'wb'))
+    pickle.dump(scaler_y, open(scaler_y_path, 'wb'))
 
     print("Saved model at:", model_path)
-    print("Saved scaler at:", scaler_path)
+    print("Saved scaler_X at:", scaler_X_path)
+    print("Saved scaler_y at:", scaler_y_path)
