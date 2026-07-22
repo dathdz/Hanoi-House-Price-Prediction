@@ -1,0 +1,32 @@
+# Python build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Local virtual environments
+venv/
+.venv/
+env/
+
+# Data and Offline Training Code
+data/
+notebooks/
+src/
+
+# IDE files
+.vscode/
+.idea/
+
+# Git
+.git
+.gitignore
+.github/
+
+# Docker templates/logs
+docker-compose.yml
+*.log
