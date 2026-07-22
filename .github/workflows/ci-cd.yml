@@ -68,5 +68,5 @@ jobs:
         file: ./Dockerfile
         push: true
         tags: |
-          ghcr.io/${{ env.REPO_LOWER }}/heart-disease-app:latest
-          ghcr.io/${{ env.REPO_LOWER }}/heart-disease-app:${{ github.sha }}
+          ghcr.io/${{ env.REPO_LOWER }}/hanoi-house-app:latest
+          ghcr.io/${{ env.REPO_LOWER }}/hanoi-house-app:${{ github.sha }}
