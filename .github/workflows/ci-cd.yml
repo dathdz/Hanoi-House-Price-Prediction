@@ -1,0 +1,72 @@
+name: Heart Disease Predictor CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  # ----------------------------------------------------
+  # JOB 1: CONTINUOUS INTEGRATION
+  # ----------------------------------------------------
+  integration-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Check code from Github
+      uses: actions/checkout@v4
+
+    - name: Set up python environment
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        cache: 'pip' 
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run API Unit Test
+      env:
+        PYTHONPATH: .
+      run: |
+        python -m pytest
+
+  # ----------------------------------------------------
+  # JOB 2: CONTINUOUS DELIVERY
+  # ----------------------------------------------------
+  build-and-push-docker:
+    needs: integration-tests # Only run if JOB 1 passed
+    runs-on: ubuntu-latest
+    # Only build image if push into main, not build when Pull Request
+    if: github.event_name == 'push' 
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Sign in GitHub Container Registry (GHCR)
+      uses: docker/login-action@v3
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Lowercase repository name 
+      run: |
+        echo "REPO_LOWER=${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
+    - name: Build and Push Image to Registry
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        file: ./Dockerfile
+        push: true
+        tags: |
+          ghcr.io/${{ env.REPO_LOWER }}/heart-disease-app:latest
+          ghcr.io/${{ env.REPO_LOWER }}/heart-disease-app:${{ github.sha }}
