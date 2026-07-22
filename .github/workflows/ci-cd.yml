@@ -43,6 +43,10 @@ jobs:
     # Only build image if push into main, not build when Pull Request
     if: github.event_name == 'push' 
 
+    permissions:
+      contents: read
+      packages: write
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
