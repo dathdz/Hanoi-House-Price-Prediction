@@ -44,6 +44,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+PRICE_ADJUSTMENT_FACTOR = {
+    0: 1.45,  
+    1: 1.50,  
+    2: 1.65,  
+    3: 1.55    
+}
+
 @app.post("/server/predict", response_model=HousePredictionResponse)
 def predict(payload: HousePredictionInput):
     if model is None or scaler_X is None or scaler_y is None:
@@ -56,20 +63,24 @@ def predict(payload: HousePredictionInput):
 
         # Preprocess data
         features_to_scale_indices = [3, 4, 5] # Corresponds to num_floors, num_bed_rooms, squared_meter_area
-        scaled_new_house_features = input_df.copy()
+        scaled_house_features = input_df.copy()
 
         # Scale the numerical features (num_floors, num_bed_rooms, squared_meter_area)
-        scaled_new_house_features[:, features_to_scale_indices] = scaler_X.transform(input_df[:, features_to_scale_indices])
+        scaled_house_features[:, features_to_scale_indices] = scaler_X.transform(input_df[:, features_to_scale_indices])
 
         # Predict
-        prediction_value = model.predict(scaled_new_house_features)
+        prediction_value = model.predict(scaled_house_features)
         prediction_value_2d = np.array(prediction_value).reshape(-1, 1)
-        actual_price = float(scaler_y.inverse_transform(prediction_value_2d)[0][0])
+        base_price_2020 = float(scaler_y.inverse_transform(prediction_value_2d)[0][0])
 
-        label = f"{actual_price:.2f} triệu/m²"
+        housing_type = payload.type_of_housing
+        factor = PRICE_ADJUSTMENT_FACTOR.get(housing_type, 1.55)
+
+        actual_price_2026 = base_price_2020 * factor
+        label = f"Giá dự đoán: {actual_price_2026:.2f} triệu/m²"
 
         return HousePredictionResponse(
-            prediction=actual_price,
+            prediction=actual_price_2026,
             label=label
         )
 
