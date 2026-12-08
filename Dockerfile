@@ -1,4 +1,11 @@
-# Base image 
+FROM node:24-slim AS frontend
+WORKDIR /app/client
+COPY client/package*.json ./
+RUN npm ci
+COPY client/ ./
+RUN npm run build
+
+# Base image
 FROM python:3.13-slim
 
 # Docker Set up environment variables
@@ -22,15 +29,12 @@ COPY requirements.txt .
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
 
-# Create necessary folders
-RUN mkdir -p model server client
-
 # Copy trained models 
 COPY models/ ./models/
 
 # Copy backend API and frontend 
 COPY server/ ./server/
-COPY client/ ./client/
+COPY --from=frontend /app/client/dist/ ./client/dist/
 
 # Define Container port (FastAPI default port is 8000)
 EXPOSE 8000

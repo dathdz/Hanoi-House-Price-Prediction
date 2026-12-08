@@ -30,3 +30,5 @@ src/
 # Docker templates/logs
 docker-compose.yml
 *.log
+client/node_modules/
+client/dist/

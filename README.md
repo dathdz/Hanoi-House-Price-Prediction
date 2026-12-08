@@ -13,14 +13,14 @@ This project is an end-to-end Machine Learning application designed to predict t
 ## Main features
 * **ML Pipeline**(`src/`): Automation ranging from feature preprocessing to training, hyperparameter optimization, and model packaging as artifacts (`.pkl`).
 * **Backend API**(`sever/`): Built using **FastAPI**, featuring rigorous data validation with Pydantic and optimized single-load model initialization into memory via lifespan to ensure millisecond-level response times.
-* **Frontend**(`client/`): A minimalist web interface that clearly displays the meaning of metrics (avoiding raw codes), automatically adjusts to screen sizes (Responsive CSS Grid), and handles asynchronous interactions via the JavaScript Fetch API.
+* **Frontend**(`client/`): A responsive Vietnamese interface built with React and Vite that validates input ranges and displays predictions in million VND per m².
 * **DevOps & Automation**: Package the application efficiently using **Docker (leveraging multi-layer caching)** and set up an automated **CI/CD pipeline with GitHub Actions** to automatically run unit tests (`pytest`), build the Docker image, and push it to GitHub Packages (GHCR).
 
 ## Project structure
 ```
-heart-disease-predictor/
+hanoi-house-prices/
 ├── .github/workflows/   # Automatic CI/CD (GitHub Actions)
-├── client/              # User interface (HTML/CSS/JS)
+├── client/              # React user interface (Vite)
 ├── data/                # Dataset
 ├── models/              # Model file (.pkl) and scaler after training
 ├── notebooks/           # Jupyter Notebooks (EDA and algorithm testing)
@@ -50,11 +50,18 @@ Before running the application, activate the pipeline to preprocess the data and
 Make sure all logic functions and API pass the test
 `python -m pytest`
 
-4. Launch the Web & API application
-Run the backend server (FastAPI will automatically serve the frontend interface mounted within it):
-`uvicorn server.main:app --reload`
-* **Application interface:** Open browser and visit `http://127.0.0.1:8000/ `
+4. Build and launch the Web & API application from the repository root. Use Node.js 24 for the frontend, matching CI and Docker.
+
+```sh
+npm --prefix client ci
+npm --prefix client run build
+uvicorn server.main:app --reload
+```
+
+* **Application interface:** Visit `http://127.0.0.1:8000/`.
 * **Interactive API documentation (Swagger UI):** Visit `http://127.0.0.1:8000/docs`
+
+For frontend development, keep FastAPI running on port 8000 and run `npm --prefix client run dev` in a second terminal. Open `http://localhost:5173/`. Vite forwards prediction requests to FastAPI.
 
 ## Deployment with Docker
 1. **Build docker image:**`docker build -t hanoi-house-app .`

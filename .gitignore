@@ -38,3 +38,6 @@ data/processed/*.json
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+client/node_modules/
+client/dist/

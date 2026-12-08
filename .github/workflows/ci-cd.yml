@@ -28,6 +28,19 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+        cache: 'npm'
+        cache-dependency-path: client/package-lock.json
+
+    - name: Build React frontend
+      working-directory: client
+      run: |
+        npm ci
+        npm run build
+
     - name: Run API Unit Test
       env:
         PYTHONPATH: .

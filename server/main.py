@@ -91,6 +91,6 @@ def predict(payload: HousePredictionInput):
 def health_check():
     return {"status": "healthy", "model_loaded": model is not None}
 
-CLIENT_DIR = "client"
-if os.path.exists(CLIENT_DIR):
+CLIENT_DIR = "client/dist"
+if os.path.isfile(os.path.join(CLIENT_DIR, "index.html")):
     app.mount("/", StaticFiles(directory=CLIENT_DIR, html=True), name="client")

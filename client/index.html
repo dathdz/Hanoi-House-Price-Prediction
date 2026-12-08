@@ -1,65 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dự đoán giá nhà Hà Nội</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div class="container">
-        <h2>Dự đoán giá nhà Hà Nội</h2>
-        <p class="subtitle">Nhập thông tin nhà để nhận dự đoán</p>
-
-        <form id="prediction-form">
-            <!-- Số tầng -->
-            <div class="form-group">
-                <label for="num_floors">Số tầng:</label>
-                <input type="number" id="num_floors" placeholder="Ví dụ: 4" required min="3">
-            </div>
-
-            <!-- Số phòng ngủ -->
-            <div class="form-group">
-                <label for="num_bed_rooms">Số phòng ngủ:</label>
-                <input type="number" id="num_bed_rooms" placeholder="Ví dụ: 3" required min="2">
-            </div>
-
-            <!-- Diện tích -->
-            <div class="form-group">
-                <label for="area">Diện tích (m²):</label>
-                <input type="number" id="area" placeholder="Ví dụ: 60" required min="8">
-            </div>
-
-            <!-- Quận / huyện -->
-            <div class="form-group">
-            <label for="district">Quận / Huyện:</label>
-            <select id="district" required></select>
-            </div>
-
-            <!-- Loại nhà -->
-            <div class="form-group">
-            <label for="house_type">Loại nhà:</label>
-            <select id="house_type" required></select>
-            </div>
-
-            <!-- Giấy tờ pháp lý -->
-            <div class="form-group">
-            <label for="legal">Pháp lý:</label>
-            <select id="legal" required></select>
-            </div>
-
-            <!-- Nút dự đoán -->
-            <button type="submit" id="btn-predict">Dự đoán</button>
-        </form>
-
-        <!-- Kết quả -->
-        <div id="result-box" class="result-box hidden">
-            <h3>Giá dự đoán:</h3>
-            <p id="predicted-value">-- VND</p>
-        </div>
-    </div>
-
-    <!-- Nối file JavaScript -->
-    <script src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <meta name="description" content="Ước tính giá nhà theo mét vuông tại Hà Nội dựa trên thông tin căn nhà." />
+    <title>Nhà Hà Nội · Dự đoán giá nhà</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Bật JavaScript để sử dụng công cụ dự đoán giá nhà.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
